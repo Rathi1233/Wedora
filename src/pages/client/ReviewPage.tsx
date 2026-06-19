@@ -8,7 +8,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 
-import { auth, db } from "../../firebase/firebase";
+import { db } from "../../firebase/firebase";
 
 function ReviewPage() {
   const { id } = useParams();
