@@ -12,6 +12,7 @@ import { auth, db } from "../../firebase/firebase";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { WeddingAssistant } from "../../components/WeddingAssistant";
 
 // Create custom icons for Leaflet markers
 const userIcon = L.divIcon({
@@ -570,6 +571,7 @@ function UserDashboard() {
             ))}
           </div>
         </div>
+        <WeddingAssistant />
       </div>
     </div>
   );
