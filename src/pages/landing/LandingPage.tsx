@@ -11,28 +11,28 @@ function LandingPage() {
       <img
         src={flower}
         alt=""
-        className="absolute top-0 left-0 w-[235px] opacity-80 animate-floatSlow pointer-events-none"
+        className="absolute top-0 left-0 w-24 md:w-[235px] opacity-80 animate-floatSlow pointer-events-none"
       />
 
       {/* TOP LEFT 2 */}
       <img
         src={flower}
         alt=""
-        className="absolute top-0 left-55 w-[235px] opacity-80 animate-floatMain pointer-events-none"
+        className="hidden lg:block absolute top-0 left-55 w-[235px] opacity-80 animate-floatMain pointer-events-none"
       />
 
       {/* TOP RIGHT */}
       <img
         src={flower}
         alt=""
-        className="absolute top-0 right-0 w-[235px] scale-x-[-1] opacity-80 animate-floatSlow pointer-events-none"
+        className="absolute top-0 right-0 w-24 md:w-[235px] scale-x-[-1] opacity-80 animate-floatSlow pointer-events-none"
       />
 
       {/* TOP RIGHT 2 */}
       <img
         src={flower}
         alt=""
-        className="absolute top-0 right-55 w-[235px] scale-x-[-1] opacity-80 animate-floatMain pointer-events-none"
+        className="hidden lg:block absolute top-0 right-55 w-[235px] scale-x-[-1] opacity-80 animate-floatMain pointer-events-none"
       />
 
       {/* CONTENT */}
@@ -40,7 +40,7 @@ function LandingPage() {
 
         {/* LOGO */}
         <h1
-          className="text-[110px] font-bold tracking-[0.20em] text-[#8B1E4A]"
+          className="text-5xl sm:text-7xl md:text-8xl lg:text-[110px] font-bold tracking-[0.05em] sm:tracking-[0.10em] lg:tracking-[0.20em] text-[#8B1E4A]"
           style={{
             fontFamily: "Playfair Display",
             textShadow: "0px 2px 10px rgba(255,255,255,0.4)",
@@ -51,7 +51,7 @@ function LandingPage() {
 
         {/* SUBTITLE */}
         <h2
-          className="mt-2 text-[42px] text-[#8b6278]"
+          className="mt-2 text-xl sm:text-3xl md:text-4xl lg:text-[42px] text-[#8b6278]"
           style={{ fontFamily: "Playfair Display" }}
         >
           Chennai's Premier Bridal Marketplace
@@ -69,14 +69,14 @@ function LandingPage() {
         </p>
 
         {/* DESCRIPTION */}
-        <p className="mt-8 max-w-5xl mx-auto text-2xl leading-[50px] text-gray-600">
+        <p className="mt-8 max-w-5xl mx-auto text-base sm:text-lg md:text-xl lg:text-2xl leading-7 sm:leading-9 lg:leading-[50px] text-gray-600">
           Discover trusted bridal makeup artists, salons,
           mehendi experts, hairstylists and premium wedding
           services across Chennai — all in one beautiful platform.
         </p>
 
         {/* BUTTONS */}
-        <div className="flex justify-center gap-10 mt-14">
+        <div className="flex flex-col sm:flex-row justify-center gap-5 sm:gap-10 mt-10 sm:mt-14">
 
           <button
             onClick={() => navigate("/login")}
@@ -86,7 +86,7 @@ function LandingPage() {
               rounded-full
               bg-[#c22970]
               text-white
-              text-2xl
+              text-lg sm:text-xl lg:text-2xl
               shadow-xl
               hover:bg-[#aa1f61]
               hover:-translate-y-1
@@ -106,7 +106,7 @@ function LandingPage() {
               border-2
               border-[#c22970]
               text-[#c22970]
-              text-2xl
+              text-lg sm:text-xl lg:text-2xl
               hover:bg-[#c22970]
               hover:text-white
               hover:-translate-y-1
