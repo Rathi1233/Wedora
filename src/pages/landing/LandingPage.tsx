@@ -138,13 +138,53 @@ function LandingPage() {
       </header>
 
       <main id="top" className="mx-auto max-w-[1600px] px-3 pb-12 sm:px-5">
-        {/* Single main promotional hero card */}
-        <section className="relative -mx-1 mt-3 overflow-hidden rounded-2xl">
-          <div className="flex min-h-[260px] flex-col justify-center bg-gradient-to-br from-[#742044] via-[#9c2e5d] to-[#d47b9d] px-7 py-10 text-white sm:min-h-[330px] sm:px-12 lg:min-h-[380px] lg:px-16">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-pink-100">The Wedora wedding edit</p>
-            <h1 className="mt-4 max-w-2xl font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Everything for your big day, all in one place.</h1>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-white/85 sm:text-base">Discover local artists, compare services and find the right professionals for your celebration.</p>
-            <button onClick={() => document.getElementById("marketplace-services")?.scrollIntoView({ behavior: "smooth" })} className="mt-6 w-fit rounded-md bg-white px-5 py-3 text-sm font-bold text-[#81254b] shadow hover:bg-pink-50">Explore wedding services →</button>
+        {/* Main hero: clear message, useful benefits and a visual focal point */}
+        <section className="relative -mx-1 mt-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#681d3d] via-[#922750] to-[#c65b83] text-white shadow-lg">
+          <div className="pointer-events-none absolute -right-20 -top-28 h-[430px] w-[430px] rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -right-5 -top-12 h-[300px] w-[300px] rounded-full border border-white/10" />
+          <div className="grid min-h-[340px] items-center gap-8 px-7 py-10 sm:px-12 lg:min-h-[390px] lg:grid-cols-[1.2fr_0.8fr] lg:px-16">
+            <div className="relative z-10 max-w-2xl">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-pink-100">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f6c76b]" />
+                Your wedding starts here
+              </p>
+              <h1 className="mt-5 max-w-2xl font-serif text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem]">
+                Find the people who make your day unforgettable.
+              </h1>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
+                Explore trusted wedding artists and services around Chennai. Compare their work, check prices and choose what feels right for you.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-white/90">
+                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">✦ Browse without signing in</span>
+                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">♡ Compare services & prices</span>
+              </div>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <button onClick={() => document.getElementById("marketplace-services")?.scrollIntoView({ behavior: "smooth" })} className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#792044] shadow-md transition hover:-translate-y-0.5 hover:bg-pink-50">
+                  Explore wedding services <span aria-hidden="true">→</span>
+                </button>
+                <span className="text-xs text-white/75">Free to explore · Sign in only to book</span>
+              </div>
+            </div>
+
+            <div className="relative hidden min-h-[260px] items-center justify-center lg:flex">
+              <div className="absolute h-[255px] w-[255px] rounded-full bg-[#f4c9d7]/15 blur-2xl" />
+              <div className="relative flex h-[245px] w-[245px] items-center justify-center rounded-full border border-white/25 bg-gradient-to-br from-white/20 to-white/5 shadow-2xl">
+                <div className="absolute inset-4 rounded-full border border-white/20" />
+                <div className="text-center">
+                  <div className="font-serif text-[88px] leading-none text-[#ffe8ef]">❀</div>
+                  <p className="mt-2 font-serif text-2xl font-semibold tracking-wide text-white">Your day.</p>
+                  <p className="font-serif text-2xl italic text-pink-100">Your way.</p>
+                </div>
+              </div>
+              <div className="absolute right-0 top-5 rounded-xl border border-white/20 bg-[#fff9fb]/95 px-4 py-3 text-[#762343] shadow-lg">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#a66b84]">Discover</span>
+                <span className="text-sm font-semibold">Local wedding pros</span>
+              </div>
+              <div className="absolute bottom-4 left-0 rounded-xl border border-white/20 bg-[#fff9fb]/95 px-4 py-3 text-[#762343] shadow-lg">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#a66b84]">Choose with ease</span>
+                <span className="text-sm font-semibold">Compare · Connect · Celebrate</span>
+              </div>
+            </div>
           </div>
         </section>
 
