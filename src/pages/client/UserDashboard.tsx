@@ -64,15 +64,19 @@ function UserDashboard() {
       setLoadError("");
       try {
         // Services are stored in the "services" collection by AddService.tsx.
-        const [serviceSnapshot, companySnapshot] = await Promise.all([
-          getDocs(collection(db, "services")),
-          getDocs(collection(db, "companies")),
-        ]);
+        // Fetch services independently so a company-profile permission issue
+        // cannot hide services that customers are allowed to read.
+        const serviceSnapshot = await getDocs(collection(db, "services"));
 
-        const companyById = new Map<string, any>();
-        companySnapshot.forEach((companyDoc) => {
-          companyById.set(companyDoc.id, companyDoc.data());
-        });
+        let companyById = new Map<string, any>();
+        try {
+          const companySnapshot = await getDocs(collection(db, "companies"));
+          companySnapshot.forEach((companyDoc) => {
+            companyById.set(companyDoc.id, companyDoc.data());
+          });
+        } catch (companyError) {
+          console.warn("Company profiles could not be read; showing services without vendor details.", companyError);
+        }
 
         const serviceList: Service[] = serviceSnapshot.docs.map((serviceDoc) => {
           const data = serviceDoc.data();
