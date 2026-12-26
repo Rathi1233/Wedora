@@ -31,6 +31,30 @@ It supports two main roles:
 - **Customers:** Browse wedding services, search and filter listings, explore vendors, view nearby services, submit booking requests, and review completed bookings.
 - **Vendors:** Register a business, maintain a public business profile, publish service listings, and manage incoming booking requests.
 
+## Application Screenshots
+
+The screenshots below show the main customer-facing experiences in Wedora.
+
+### 1. Landing page
+Discover Wedora's wedding marketplace and explore services around Chennai.
+
+![Wedora landing page](docs/screenshots/01-homepage.webp)
+
+### 2. Wedding services marketplace
+Browse service cards, explore categories, compare starting prices, and sort listings.
+
+![Wedora marketplace](docs/screenshots/02-marketplace.webp)
+
+### 3. Location-based service discovery
+Explore vendor locations on the map and discover services sorted by proximity.
+
+![Wedora customer dashboard with map](docs/screenshots/03-location-discovery.webp)
+
+### 4. AI wedding assistant
+Ask wedding-planning questions and get recommendations grounded in marketplace listings.
+
+![Wedora AI assistant](docs/screenshots/04-ai-assistant.webp)
+
 ## Features
 
 ### Customer experience
