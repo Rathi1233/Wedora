@@ -36,10 +36,11 @@ function AddService() {
 
     formData.append("file", file);
 
-    formData.append(
-      "dtatpd4a3",
-      "Wedora"
-    );
+    const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+    if (!uploadPreset) {
+      throw new Error("Image uploads are not configured. Add VITE_CLOUDINARY_UPLOAD_PRESET to your environment.");
+    }
+    formData.append("upload_preset", uploadPreset);
 
     const response = await fetch(
       "https://api.cloudinary.com/v1_1/dtatpd4a3/image/upload",
@@ -75,6 +76,16 @@ function AddService() {
 
       if (!user) {
         alert("Please login again.");
+        return;
+      }
+
+      if (price.trim() === "" || !Number.isFinite(Number(price)) || Number(price) < 0) {
+        alert("Please enter a valid non-negative service price.");
+        return;
+      }
+
+      if (imageUrl && !/^https?:\\/\\//i.test(imageUrl)) {
+        alert("Please enter a valid image URL.");
         return;
       }
 
