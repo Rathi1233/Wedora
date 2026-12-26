@@ -32,7 +32,7 @@ function CompanyDetails() {
   const fetchCompany = async () => {
     try {
       const snap = await getDoc(
-        doc(db, "companies", id!)
+        doc(db, "publicCompanies", id!)
       );
 
       if (snap.exists()) {
@@ -142,9 +142,6 @@ const averageRating =
             📍 {company.address}
           </p>
 
-          <p className="mt-3 text-xl text-gray-600">
-            📞 {company.phone}
-          </p>
           {company.distance !== undefined && (
   <p className="mt-3 text-lg font-semibold text-[#8B1E4A]">
     📍 {company.distance.toFixed(1)} km away
