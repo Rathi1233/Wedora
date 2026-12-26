@@ -31,7 +31,7 @@ export function WeddingAssistant() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const companiesSnap = await getDocs(collection(db, "companies"));
+        const companiesSnap = await getDocs(collection(db, "publicCompanies"));
         const servicesSnap = await getDocs(collection(db, "services"));
         const reviewsSnap = await getDocs(collection(db, "reviews"));
 
@@ -113,7 +113,6 @@ Keep your answers clean, structured, and very concise. Use markdown list formats
 
   const sendMessageToOpenRouter = async (messageList: Message[]) => {
     const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY;
-    console.log("API KEY:", import.meta.env.VITE_OPENROUTER_API_KEY);
     if (!apiKey) {
       throw new Error("OpenRouter API key is not configured. Please check VITE_OPENROUTER_API_KEY in your env.");
     }
@@ -164,8 +163,8 @@ Keep your answers clean, structured, and very concise. Use markdown list formats
         return await makeRequest("google/gemma-2-9b-it:free");
       } catch (fallback1Error) {
         console.warn("First fallback model failed, attempting second fallback...", fallback1Error);
-        // Try fallback model 2: meta-llama/llama-3-8b-instruct:free
-        return await makeRequest("meta-llama/llama-3-8b-instruct:free");
+        // Try fallback model 2: current Llama 3.1 8B Instruct model.
+        return await makeRequest("meta-llama/llama-3.1-8b-instruct");
       }
     }
   };
