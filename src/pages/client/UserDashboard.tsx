@@ -22,7 +22,6 @@ type Service = {
   createdAt?: any;
   companyName?: string;
   companyAddress?: string;
-  companyPhone?: string;
   distance?: number;
 };
 
