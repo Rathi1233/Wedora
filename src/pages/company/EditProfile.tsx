@@ -133,6 +133,19 @@ function EditProfile() {
         }
       );
 
+      // Keep the public marketplace profile in sync without exposing private fields.
+      await updateDoc(
+        doc(db, "publicCompanies", user.uid),
+        {
+          businessName,
+          category,
+          address,
+          latitude,
+          longitude,
+          updatedAt: new Date(),
+        }
+      );
+
       alert("Profile Updated Successfully!");
 
       navigate("/company/dashboard");
