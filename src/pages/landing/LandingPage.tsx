@@ -46,7 +46,7 @@ function LandingPage() {
         const serviceSnapshot = await getDocs(collection(db, "services"));
         let companyNames: Record<string, string> = {};
         try {
-          const companySnapshot = await getDocs(collection(db, "companies"));
+          const companySnapshot = await getDocs(collection(db, "publicCompanies"));
           companySnapshot.forEach((companyDoc) => {
             const data = companyDoc.data();
             companyNames[companyDoc.id] = data.businessName || data.name || "Wedding professional";
