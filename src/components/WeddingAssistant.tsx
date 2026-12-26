@@ -327,7 +327,7 @@ Keep your answers clean, structured, and very concise. Use markdown list formats
                         : "bg-white text-gray-800 rounded-bl-none border border-pink-50"
                     }`}
                   >
-                    {msg.content}
+                    {msg.content.replace(/\\n/g, "\n").replace(/\*\*/g, "")}
                   </div>
                 </div>
               ))}
