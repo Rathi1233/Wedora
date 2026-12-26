@@ -93,7 +93,6 @@ export function WeddingAssistant() {
         return `- **${comp.businessName}**
   Category: ${comp.category}
   Address: ${comp.address}
-  Phone: ${comp.phone}
   Coordinates: Lat ${comp.latitude}, Lng ${comp.longitude}
   Average Rating: ${avgRating} (from ${compRatings.length} reviews)
   Services: ${servicesStr || "None listed"}`;
