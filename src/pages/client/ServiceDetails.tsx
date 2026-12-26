@@ -15,8 +15,6 @@ type ServiceData = {
 
 type CompanyData = {
   businessName?: string;
-  ownerName?: string;
-  phone?: string;
   address?: string;
   category?: string;
 };
@@ -54,7 +52,7 @@ function ServiceDetails() {
         // Use it to retrieve the actual business profile.
         if (serviceData.companyId) {
           const companySnapshot = await getDoc(
-            doc(db, "companies", serviceData.companyId)
+            doc(db, "publicCompanies", serviceData.companyId)
           );
 
           if (active && companySnapshot.exists()) {
@@ -131,9 +129,8 @@ function ServiceDetails() {
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pink-100 text-xl">🏢</div>
                   <div className="min-w-0 flex-1">
                     <h2 className="text-lg font-bold text-[#7f2449]">{vendorName}</h2>
-                    {company?.ownerName && <p className="mt-1 text-sm text-slate-600">Owner: {company.ownerName}</p>}
+                    {company?.category && <p className="mt-1 text-sm text-slate-600">{company.category}</p>}
                     {company?.address && <p className="mt-2 text-sm leading-5 text-slate-600">📍 {company.address}</p>}
-                    {company?.phone && <p className="mt-2 text-sm text-slate-600">☎ {company.phone}</p>}
                     {service.companyId && company && (
                       <button
                         onClick={() => navigate(`/company/${service.companyId}`)}
