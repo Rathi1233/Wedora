@@ -30,7 +30,6 @@ const categories = [
 function LandingPage() {
   const navigate = useNavigate();
   const [services, setServices] = useState<MarketplaceService[]>([]);
-  const [companies, setCompanies] = useState<Record<string, string>>({});
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("newest");
@@ -66,7 +65,6 @@ function LandingPage() {
         });
 
         if (active) {
-          setCompanies(companyNames);
           setServices(serviceList);
         }
       } catch (fetchError: any) {
