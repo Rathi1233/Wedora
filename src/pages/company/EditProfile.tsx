@@ -7,6 +7,7 @@ import {
   doc,
   getDoc,
   updateDoc,
+  setDoc,
 } from "firebase/firestore";
 
 import {
@@ -131,6 +132,20 @@ function EditProfile() {
           latitude,
           longitude,
         }
+      );
+
+      // Keep the public marketplace profile in sync without exposing private fields.
+      await setDoc(
+        doc(db, "publicCompanies", user.uid),
+        {
+          businessName,
+          category,
+          address,
+          latitude,
+          longitude,
+          updatedAt: new Date(),
+        },
+        { merge: true }
       );
 
       alert("Profile Updated Successfully!");

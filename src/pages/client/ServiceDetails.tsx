@@ -1,136 +1,179 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../firebase/firebase";
+
+type ServiceData = {
+  serviceName?: string;
+  category?: string;
+  price?: number | string;
+  duration?: string;
+  description?: string;
+  imageUrl?: string;
+  companyId?: string;
+};
+
+type CompanyData = {
+  businessName?: string;
+  address?: string;
+  category?: string;
+};
 
 function ServiceDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-
-  const [service, setService] = useState<any>(null);
+  const [service, setService] = useState<ServiceData | null>(null);
+  const [company, setCompany] = useState<CompanyData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
-    fetchService();
-  }, []);
+    let active = true;
 
-  const fetchService = async () => {
-    if (!id) return;
-
-    try {
-      const docRef = doc(db, "services", id);
-      const snapshot = await getDoc(docRef);
-
-      if (snapshot.exists()) {
-        setService(snapshot.data());
+    const fetchDetails = async () => {
+      if (!id) {
+        setNotFound(true);
+        setLoading(false);
+        return;
       }
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
-  if (!service) {
+      try {
+        const serviceSnapshot = await getDoc(doc(db, "services", id));
+
+        if (!serviceSnapshot.exists()) {
+          if (active) setNotFound(true);
+          return;
+        }
+
+        const serviceData = serviceSnapshot.data() as ServiceData;
+        if (active) setService(serviceData);
+
+        // Each service stores the vendor's Firebase UID as companyId.
+        // Use it to retrieve the actual business profile.
+        if (serviceData.companyId) {
+          const companySnapshot = await getDoc(
+            doc(db, "publicCompanies", serviceData.companyId)
+          );
+
+          if (active && companySnapshot.exists()) {
+            setCompany(companySnapshot.data() as CompanyData);
+          }
+        }
+      } catch (error) {
+        console.error("Unable to load service/vendor details:", error);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    fetchDetails();
+    return () => { active = false; };
+  }, [id]);
+
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#f8f1f4]">
-        <h1 className="text-3xl font-semibold text-[#8B1E4A]">
-          Loading...
-        </h1>
+        <p className="text-xl font-semibold text-[#8B1E4A]">Loading service details...</p>
       </div>
     );
   }
 
+  if (notFound || !service) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#f8f1f4] p-6">
+        <h1 className="text-2xl font-semibold text-[#8B1E4A]">Service not found</h1>
+        <button onClick={() => navigate(-1)} className="rounded-full bg-[#c22970] px-6 py-3 text-white">← Go back</button>
+      </div>
+    );
+  }
+
+  const vendorName = company?.businessName || "Vendor profile unavailable";
+
   return (
-    <div className="min-h-screen bg-[#f8f1f4] p-6 md:p-10">
-      {/* Back Button */}
+    <div className="min-h-screen bg-[#f8f1f4] p-5 sm:p-8 md:p-10">
+      <div className="mx-auto max-w-7xl">
+        <button
+          onClick={() => navigate(-1)}
+          className="mb-6 rounded-full bg-[#c22970] px-6 py-3 font-medium text-white transition hover:bg-[#a81d5e]"
+        >
+          ← Back to services
+        </button>
 
-      <button
-        onClick={() => navigate(-1)}
-        className="mb-8 bg-[#c22970] text-white px-6 py-3 rounded-full hover:bg-[#a81d5e] transition"
-      >
-        ← Back
-      </button>
-
-      {/* Main Card */}
-
-      <div className="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden">
-
-        <div className="grid md:grid-cols-2">
-
-          {/* Left Image */}
-
-          <div>
-            <img
-              src={service.imageUrl}
-              alt={service.serviceName}
-              className="w-full h-full min-h-[450px] object-cover"
-            />
-          </div>
-
-          {/* Right Content */}
-
-          <div className="p-10 flex flex-col justify-center">
-
-            <h1 className="text-4xl md:text-5xl font-bold text-[#8B1E4A]">
-              {service.serviceName}
-            </h1>
-
-            {/* Category */}
-
-            <span className="inline-block w-fit mt-5 px-4 py-2 rounded-full bg-pink-100 text-[#8B1E4A] font-medium">
-              {service.category}
-            </span>
-
-            {/* Dummy Rating */}
-
-            <p className="mt-5 text-lg font-medium text-yellow-500">
-              ⭐ 4.8 (120 Reviews)
-            </p>
-
-            {/* Dummy Salon */}
-
-            <p className="mt-2 text-lg text-gray-700">
-              🏢 Premium Bridal Partner
-            </p>
-
-            {/* Price & Duration */}
-
-            <div className="flex items-center gap-10 mt-8">
-
-              <h2 className="text-4xl font-bold">
-                ₹ {service.price}
-              </h2>
-
-              <p className="text-lg text-gray-600">
-                ⏱️ {service.duration}
-              </p>
-
+        <div className="overflow-hidden rounded-3xl bg-white shadow-xl">
+          <div className="grid md:grid-cols-2">
+            <div className="min-h-[300px] bg-gradient-to-br from-pink-100 to-rose-50 md:min-h-[600px]">
+              {service.imageUrl ? (
+                <img
+                  src={service.imageUrl}
+                  alt={service.serviceName || "Wedding service"}
+                  className="h-full min-h-[300px] w-full object-cover md:min-h-[600px]"
+                />
+              ) : (
+                <div className="flex min-h-[300px] h-full items-center justify-center text-7xl">💐</div>
+              )}
             </div>
 
-            {/* Description */}
+            <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b17a91]">Wedora service</p>
+              <h1 className="mt-2 text-3xl font-bold leading-tight text-[#8B1E4A] sm:text-4xl">
+                {service.serviceName || "Wedding service"}
+              </h1>
 
-            <h2 className="mt-10 text-2xl font-semibold text-[#8B1E4A]">
-              Description
-            </h2>
+              <span className="mt-4 w-fit rounded-full bg-pink-100 px-4 py-2 text-sm font-medium text-[#8B1E4A]">
+                {service.category || "Wedding service"}
+              </span>
 
-            <p className="mt-4 text-gray-700 leading-8 text-lg">
-              {service.description}
-            </p>
+              <div className="mt-6 rounded-2xl border border-pink-100 bg-[#fff9fb] p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#a66b84]">Provided by</p>
+                <div className="mt-2 flex items-start gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-pink-100 text-xl">🏢</div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-lg font-bold text-[#7f2449]">{vendorName}</h2>
+                    {company?.category && <p className="mt-1 text-sm text-slate-600">{company.category}</p>}
+                    {company?.address && <p className="mt-2 text-sm leading-5 text-slate-600">📍 {company.address}</p>}
+                    {service.companyId && company && (
+                      <button
+                        onClick={() => navigate(`/company/${service.companyId}`)}
+                        className="mt-3 text-sm font-semibold text-[#b12667] hover:underline"
+                      >
+                        View vendor profile →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
 
-            {/* Book */}
+              <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-slate-100 pb-6">
+                <div>
+                  <p className="text-xs text-slate-500">Service price</p>
+                  <p className="text-3xl font-bold text-slate-900">₹{Number(service.price || 0).toLocaleString("en-IN")}</p>
+                </div>
+                {service.duration && (
+                  <div>
+                    <p className="text-xs text-slate-500">Duration</p>
+                    <p className="mt-1 text-base font-medium text-slate-700">⏱ {service.duration}</p>
+                  </div>
+                )}
+              </div>
 
-           <button
-  onClick={() => navigate(`/booking/${id}`)}
-  className="mt-12 w-full bg-[#c22970] text-white py-4 rounded-full text-xl font-semibold hover:bg-[#a81d5e] transition"
->
-  Book Now
-</button>
+              <div className="mt-6">
+                <h2 className="text-xl font-semibold text-[#8B1E4A]">About this service</h2>
+                <p className="mt-3 whitespace-pre-line text-base leading-7 text-slate-600">
+                  {service.description || "Contact the vendor for more information about this service."}
+                </p>
+              </div>
 
+              <button
+                onClick={() => navigate(`/booking/${id}`)}
+                className="mt-9 w-full rounded-full bg-[#c22970] py-4 text-lg font-semibold text-white shadow-sm transition hover:bg-[#a81d5e]"
+              >
+                Book this service
+              </button>
+              <p className="mt-3 text-center text-xs text-slate-400">You'll be asked to sign in when you book.</p>
+            </div>
           </div>
-
         </div>
-
       </div>
-
     </div>
   );
 }

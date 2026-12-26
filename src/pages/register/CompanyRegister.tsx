@@ -166,6 +166,16 @@ const [confirmPassword, setConfirmPassword] = useState("");
       createdAt: new Date(),
     });
 
+    // Public marketplace profile: do not copy email, owner name, or private account data.
+    await setDoc(doc(db, "publicCompanies", user.uid), {
+      businessName,
+      category,
+      address,
+      latitude,
+      longitude,
+      updatedAt: new Date(),
+    });
+
     alert("Company Registered Successfully!");
 
     navigate("/login");
