@@ -108,10 +108,18 @@ function UserDashboard() {
       }
     };
 
-    loadMarketplace();
-
     const unsubscribe = auth.onAuthStateChanged(async (user) => {
-      if (!user) return;
+      // Wait until Firebase has restored the authentication session before
+      // making Firestore requests protected by request.auth != null.
+      if (!user) {
+        if (active) {
+          setLoading(false);
+          navigate("/login");
+        }
+        return;
+      }
+
+      await loadMarketplace();
       try {
         const [userSnapshot, bookingSnapshot] = await Promise.all([
           getDoc(doc(db, "users", user.uid)),
