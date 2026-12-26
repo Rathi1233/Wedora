@@ -138,24 +138,14 @@ function LandingPage() {
       </header>
 
       <main id="top" className="mx-auto max-w-[1600px] px-3 pb-12 sm:px-5">
-        {/* Wide promotional panels, inspired by large marketplace homepages. */}
-        <section className="relative -mx-1 mt-3 grid gap-3 overflow-hidden md:grid-cols-[1.35fr_1fr_1fr]">
-          <div className="flex min-h-[260px] flex-col justify-center rounded-2xl bg-gradient-to-br from-[#742044] via-[#9c2e5d] to-[#d47b9d] p-7 text-white sm:min-h-[310px] sm:p-10">
+        {/* Single main promotional hero card */}
+        <section className="relative -mx-1 mt-3 overflow-hidden rounded-2xl">
+          <div className="flex min-h-[260px] flex-col justify-center bg-gradient-to-br from-[#742044] via-[#9c2e5d] to-[#d47b9d] px-7 py-10 text-white sm:min-h-[330px] sm:px-12 lg:min-h-[380px] lg:px-16">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-pink-100">The Wedora wedding edit</p>
-            <h1 className="mt-4 max-w-xl font-serif text-4xl font-bold leading-tight sm:text-5xl">Everything for your big day, all in one place.</h1>
-            <p className="mt-4 max-w-lg text-sm leading-6 text-white/85">Discover local artists, compare services and find the right professionals for your celebration.</p>
+            <h1 className="mt-4 max-w-2xl font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Everything for your big day, all in one place.</h1>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-white/85 sm:text-base">Discover local artists, compare services and find the right professionals for your celebration.</p>
             <button onClick={() => document.getElementById("marketplace-services")?.scrollIntoView({ behavior: "smooth" })} className="mt-6 w-fit rounded-md bg-white px-5 py-3 text-sm font-bold text-[#81254b] shadow hover:bg-pink-50">Explore wedding services →</button>
           </div>
-          <button onClick={() => { setCategory("Bridal Makeup"); document.getElementById("marketplace-services")?.scrollIntoView({ behavior: "smooth" }); }} className="flex min-h-[190px] flex-col justify-between rounded-2xl bg-gradient-to-br from-[#f6dce6] to-[#f8eef2] p-6 text-left transition hover:shadow-lg md:min-h-[310px]">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#9b496c]">Bridal beauty</span>
-            <span><span className="block font-serif text-3xl font-bold text-[#7f2449]">Your bridal look</span><span className="mt-2 block text-sm text-[#765866]">Makeup, hair and mehendi artists</span></span>
-            <span className="text-5xl">💐</span>
-          </button>
-          <button onClick={() => { setCategory("Photography"); document.getElementById("marketplace-services")?.scrollIntoView({ behavior: "smooth" }); }} className="flex min-h-[190px] flex-col justify-between rounded-2xl bg-gradient-to-br from-[#e1eee9] to-[#f2f6f3] p-6 text-left transition hover:shadow-lg md:min-h-[310px]">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#477565]">Make memories last</span>
-            <span><span className="block font-serif text-3xl font-bold text-[#285b4b]">Capture the moments</span><span className="mt-2 block text-sm text-[#557268]">Find wedding photographers</span></span>
-            <span className="text-5xl">📸</span>
-          </button>
         </section>
 
         {/* Quick browse cards */}
