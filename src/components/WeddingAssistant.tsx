@@ -112,61 +112,23 @@ Keep your answers clean, structured, and very concise. Use markdown list formats
   };
 
   const sendMessageToOpenRouter = async (messageList: Message[]) => {
-    const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY;
-    if (!apiKey) {
-      throw new Error("OpenRouter API key is not configured. Please check VITE_OPENROUTER_API_KEY in your env.");
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: messageList,
+        contextPrompt: buildContextPrompt(),
+      }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(data.error || "The AI assistant is temporarily unavailable.");
     }
-
-    const systemMessage = {
-      role: "system" as const,
-      content: buildContextPrompt(),
-    };
-
-    const requestBody = {
-      model: "openai/gpt-oss-20b:free",
-      messages: [systemMessage, ...messageList],
-    };
-
-    const makeRequest = async (modelName: string) => {
-      const body = { ...requestBody, model: modelName };
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
-          "HTTP-Referer": "https://wedora.com",
-          "X-Title": "Wedora AI Assistant",
-        },
-        body: JSON.stringify(body),
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`API error (${response.status}): ${errorText || response.statusText}`);
-      }
-
-      const data = await response.json();
-      const content = data?.choices?.[0]?.message?.content;
-      if (!content) {
-        throw new Error("Empty response choice from API.");
-      }
-      return content;
-    };
-
-    try {
-      // Try primary model
-      return await makeRequest("openai/gpt-oss-20b:free");
-    } catch (primaryError) {
-      console.warn("Primary model failed, attempting fallback...", primaryError);
-      try {
-        // Try fallback model 1: google/gemma-2-9b-it:free
-        return await makeRequest("google/gemma-2-9b-it:free");
-      } catch (fallback1Error) {
-        console.warn("First fallback model failed, attempting second fallback...", fallback1Error);
-        // Try fallback model 2: current Llama 3.1 8B Instruct model.
-        return await makeRequest("meta-llama/llama-3.1-8b-instruct");
-      }
+    if (typeof data.content !== "string" || !data.content.trim()) {
+      throw new Error("The AI assistant returned an empty response.");
     }
+    return data.content;
   };
 
   // For marketplace recommendations, use Firestore records directly.
