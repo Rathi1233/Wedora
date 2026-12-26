@@ -169,6 +169,84 @@ Keep your answers clean, structured, and very concise. Use markdown list formats
     }
   };
 
+  // For marketplace recommendations, use Firestore records directly.
+  // Do not ask an LLM to invent vendor names or services.
+  const getMarketplaceRecommendation = (question: string): string | null => {
+    const q = question.toLowerCase();
+    const categoryKeywords: Record<string, string[]> = {
+      makeup: ["makeup", "make up", "mua", "bridal beauty"],
+      "hair styling": ["hair", "hairstyle", "hairstylist", "styling"],
+      mehendi: ["mehendi", "henna"],
+      photography: ["photo", "photography", "photographer", "videography"],
+      "nail art": ["nail"],
+      "saree draping": ["saree", "draping"],
+    };
+
+    const requestedCategory = Object.entries(categoryKeywords).find(([, words]) =>
+      words.some((word) => q.includes(word))
+    )?.[0];
+
+    const recommendationIntent =
+      /\b(best|recommend|suggest|find|show|looking for|want|need)\b/.test(q) ||
+      /\b(makeup|make up|mua|photographer|mehendi|hairstyle|nail|saree)\b/.test(q);
+
+    if (!recommendationIntent || !requestedCategory) return null;
+
+    const matches = services.filter((service) => {
+      const searchable = [
+        service.category,
+        service.serviceName,
+        service.description,
+      ].filter(Boolean).join(" ").toLowerCase();
+
+      if (requestedCategory === "makeup") {
+        return searchable.includes("makeup") || searchable.includes("make up");
+      }
+      if (requestedCategory === "hair styling") {
+        return searchable.includes("hair") || searchable.includes("styling");
+      }
+      if (requestedCategory === "photography") {
+        return searchable.includes("photo") || searchable.includes("video");
+      }
+      if (requestedCategory === "mehendi") return searchable.includes("mehendi") || searchable.includes("henna");
+      if (requestedCategory === "nail art") return searchable.includes("nail");
+      if (requestedCategory === "saree draping") return searchable.includes("saree") || searchable.includes("draping");
+      return false;
+    });
+
+    if (matches.length === 0) {
+      return `I couldn't find any ${requestedCategory} services in the currently loaded Wedora service listings. Please check the Services section or try another category. I won't suggest vendors that aren't registered in Wedora.`;
+    }
+
+    const companyById = new Map(companies.map((company) => [company.id, company]));
+    const ratingsByCompany: Record<string, number[]> = {};
+    reviews.forEach((review) => {
+      if (review.companyId && Number.isFinite(Number(review.rating))) {
+        (ratingsByCompany[review.companyId] ||= []).push(Number(review.rating));
+      }
+    });
+
+    const resultLines = matches.slice(0, 8).map((service) => {
+      const company = service.companyId ? companyById.get(service.companyId) : undefined;
+      const ratings = service.companyId ? ratingsByCompany[service.companyId] || [] : [];
+      const averageRating = ratings.length
+        ? (ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length).toFixed(1)
+        : null;
+
+      return [
+        `• **${service.serviceName || "Wedding service"}**`,
+        `  Category: ${service.category || requestedCategory}`,
+        `  Price: ${service.price !== undefined ? `₹${Number(service.price).toLocaleString("en-IN")}` : "Contact vendor"}`,
+        service.duration ? `  Duration: ${service.duration}` : null,
+        company?.businessName ? `  Vendor: ${company.businessName}` : null,
+        company?.address ? `  Address: ${company.address}` : null,
+        averageRating ? `  Rating: ${averageRating}/5 (from ${ratings.length} reviews)` : null,
+      ].filter(Boolean).join("\\n");
+    });
+
+    return `These are the ${requestedCategory} services currently listed in Wedora:\\n\\n${resultLines.join("\\n\\n")}\\n\\nThese results are taken from Wedora's service database. Ratings and vendor details are shown only when available.`;
+  };
+
   const handleSend = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!input.trim() || isLoading) return;
@@ -182,7 +260,8 @@ Keep your answers clean, structured, and very concise. Use markdown list formats
     setIsLoading(true);
 
     try {
-      const aiResponse = await sendMessageToOpenRouter(updatedMessages);
+      const marketplaceResponse = getMarketplaceRecommendation(userText);
+      const aiResponse = marketplaceResponse ?? await sendMessageToOpenRouter(updatedMessages);
       setMessages((prev) => [...prev, { role: "assistant" as const, content: aiResponse }]);
     } catch (err: any) {
       console.error("AI assistant API error:", err);
