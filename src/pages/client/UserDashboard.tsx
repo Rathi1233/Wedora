@@ -70,7 +70,7 @@ function UserDashboard() {
 
         let companyById = new Map<string, any>();
         try {
-          const companySnapshot = await getDocs(collection(db, "companies"));
+          const companySnapshot = await getDocs(collection(db, "publicCompanies"));
           companySnapshot.forEach((companyDoc) => {
             companyById.set(companyDoc.id, companyDoc.data());
           });
@@ -86,7 +86,6 @@ function UserDashboard() {
             ...data,
             companyName: company?.businessName || company?.name || "Wedding professional",
             companyAddress: company?.address || "",
-            companyPhone: company?.phone || "",
             // Prefer the company's saved location if the service has no coordinates.
             latitude: data.latitude ?? company?.latitude ?? null,
             longitude: data.longitude ?? company?.longitude ?? null,
